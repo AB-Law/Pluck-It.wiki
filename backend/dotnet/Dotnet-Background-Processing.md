@@ -45,3 +45,7 @@ This document details asynchronous background processing in `PluckIt.Functions`.
 - Failure mode: timer blocked by partial failures (blob/API cleanup errors)
   - Expected outcome: cleanup of terminal states may be incomplete while visible to queries
   - Retry/alert: rerun timer manually after dependency recovery and track failed blob deletion counts
+
+## Issue update log
+
+- 2026-03-16: Implemented issue [#59](https://github.com/AB-Law/Pluck-It/issues/59) in `ClothingMetadataService` so invalid LLM category values from metadata extraction are now validated against an allowlist, with fallback to `Uncategorised` and warning logging.

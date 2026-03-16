@@ -70,3 +70,4 @@ This document details wardrobe and draft workflows in `PluckIt.Functions`.
 
 - Wear history and suggestion routes can update suggestion state from wear events.
 - `PUT`/`POST`/`PATCH` mutations may refresh wardrobe fingerprint on profile where relevant.
+- Wear-history reads for `/api/wardrobe/{id}/wear-history` now cap requested result windows at repository-level to `1..1000` (issue [#66](https://github.com/AB-Law/Pluck-It/issues/66)) to prevent expensive unbounded Cosmos requests.

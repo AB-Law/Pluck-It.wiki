@@ -58,5 +58,10 @@ This document details background queue/timer processing in `PluckIt.Processor`.
     - Expected outcome: daily job output is delayed until next timer cycle.
     - Retry/alert: monitor per-timer success latency and alert if no successful run in 36+ hours; include queue/process status in incident notes.
   - High duplicate enqueuing from upstream signals:
-    - Expected outcome: duplicate taste-analysis jobs may accumulate in queue/dequeuing pipeline.
-    - Retry/alert: enforce dedupe/configured TTL (`TASTE_JOB_DEDUPE_TTL_SECONDS`) and escalate if queue age or age > 24h grows continuously.
+  - Expected outcome: duplicate taste-analysis jobs may accumulate in queue/dequeuing pipeline.
+  - Retry/alert: enforce dedupe/configured TTL (`TASTE_JOB_DEDUPE_TTL_SECONDS`) and escalate if queue age or age > 24h grows continuously.
+
+## Issue update log
+
+- 2026-03-16: Implemented issue [#65](https://github.com/AB-Law/Pluck-It/issues/65) in `agents.mood_processor` so mood persistence no longer blocks the async loop. `PluckIt/PluckIt.Processor` now uses the async Cosmos container path and async `upsert_item` calls, with focused tests for async query/upsert behavior.
+- 2026-03-16: Implemented issue [#58](https://github.com/AB-Law/Pluck-It/issues/58) in `agents.mood_processor` to batch canonicalized mood re-embeddings through a single `embed_documents` call, with fallback handling for embedding failures and count mismatches plus tests covering batch behavior.
