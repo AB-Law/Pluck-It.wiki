@@ -47,3 +47,8 @@ This document details digest and analytics routes in `PluckIt.Processor`.
   to 1800s and adding explicit pagination clauses (`OFFSET 0 LIMIT 1000` for wardrobe
   queries, `LIMIT 5000` for wear events) while keeping Cosmos query parameters
   unchanged.
+- 2026-03-17: Implemented issue [#99](https://github.com/AB-Law/Pluck-It/issues/99) in
+  `PluckIt.Processor/agents/digest_agent.py` by switching digest generation to reuse a
+  singleton LLM client via `_get_digest_llm()`, preventing one Azure OpenAI client
+  per user during batch digest runs. PR:
+  https://github.com/AB-Law/Pluck-It/pull/104
