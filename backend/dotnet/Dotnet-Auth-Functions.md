@@ -5,7 +5,7 @@ This document details authentication and session routes owned by `PluckIt.Functi
 ## Documentation metadata
 
 - Audience: external contributors
-- Last reviewed: 2026-03-16
+- Last reviewed: 2026-03-17
 - Scope: authentication and session contract only
 
 ## Endpoints
@@ -24,3 +24,4 @@ This document details authentication and session routes owned by `PluckIt.Functi
 
 - Authentication behavior follows the shared token flow documented in the root .NET document and [`Authentication and Identity`](../security/Authentication-and-Identity.md).
 - The Python processor also exposes matching auth routes for its own service contract.
+- `AuthFunctions` now resolves bearer identity through the shared `ITokenResolver` service for revoke authorization checks and dev-user fallback behavior.

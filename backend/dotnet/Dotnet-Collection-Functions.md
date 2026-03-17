@@ -5,7 +5,7 @@ This document details wardrobe collection endpoints in `PluckIt.Functions`.
 ## Documentation metadata
 
 - Audience: external contributors
-- Last reviewed: 2026-03-16
+- Last reviewed: 2026-03-17
 - Scope: collection contract only
 
 ## Endpoints
@@ -21,3 +21,8 @@ This document details wardrobe collection endpoints in `PluckIt.Functions`.
 - `DELETE /api/collections/{id}/leave`
 - `POST /api/collections/{id}/items`
 - `DELETE /api/collections/{id}/items/{itemId}`
+
+## Notes
+
+- `CollectionFunctions` now uses shared `ITokenResolver` via DI for request authentication.
+- This removes function-local token parsing and session-store fallback duplication across collection handlers.
