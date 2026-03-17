@@ -53,3 +53,4 @@ This document details scraper routes in `PluckIt.Processor`.
 - These routes interact with the timer-based scraper pipeline described in [`Python-Background-Processing.md`](./Python-Background-Processing.md) for delayed processing stages.
 - Admin routes can also be used to correct source state and remove user-level restrictions during operational incidents.
 - Scraped item and feedback endpoints are part of the active preference signal chain feeding analysis jobs.
+- Source loading failures in the global scraper run path now fail fast and surface through job error handling rather than returning silently, improving alerting and retry behavior.
